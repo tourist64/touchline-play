@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Touchline</title>
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<style>html,body{margin:0;height:100%;background:#070b18;color:#fff;overflow:hidden;font:600 18px/1.4 system-ui,sans-serif}#w{position:fixed;inset:0;display:grid;place-content:center;text-align:center}</style>
+</head>
+<body>
+<div id="w">Loading Touchline</div>
+<script src="touchline.js"></script>
+<script>
+{
+	const w = document.getElementById('w');
+	if (window.TouchlineStart) { window.TouchlineStart(''); w.remove(); }
+	else w.textContent = 'Touchline could not load. Refresh the page to try again.';
+}
+</script>
+</body>
+</html>

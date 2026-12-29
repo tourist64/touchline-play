@@ -1,0 +1,88 @@
+This game is played by Google Research Football
+(https://github.com/google-research/football), which is built on GameplayFootball
+by Bastiaan Konings Schuiling.
+
+Copyright 2019 Google LLC & Bastiaan Konings
+Licensed under the Apache License, Version 2.0. See licenses/Apache-2.0.txt and
+engine/LICENSE. GameplayFootball itself is in the public domain, see
+engine/LICENSE-gameplayfootball.
+
+engine/src and engine/data are copies of that engine and its animations.
+site/engine.wasm and src/engine.glue.js are built from them. What was changed:
+  - it is compiled for the browser, without its renderer, window and Python layer
+  - engine/bridge.cpp is new: it starts matches, passes keys in and reads the
+    players, ball and referee out
+  - a person's pass looks for an open team-mate near the direction held, keeps to
+    him when the keys are let go, and is hit more firmly; through balls lead further
+    and forward passes come first when the way is open
+  - people always get the man nearest to the ball
+  - a person's pass is judged by who can reach the ball on its way, and is more exact
+  - a person's man on the ball turns more sharply, keeps it closer, is not knocked
+    over so easily, and has to be tackled: standing next to him is not enough
+  - a person's lob from the wing is a cross to the best spot in front of goal
+  - a person's man bends his run, and the ball with it, at every step instead of
+    waiting for the next animation; he digs in to stop and turn, comes out of
+    sharp turns quicker, and is knocked off balance where he used to go down
+  - a person's side marks wide opponents more closely, and somebody always goes
+    to a man who stands still with the ball
+  - keepers' kicks, lobs and crosses are slower and higher
+  - a side without the ball closes up into a block, its last line only goes so high, and formations keep more of
+    their own shape
+  - tackles, blocks and saves send the ball away from opponents where they can
+  - more attacking runs, into the most open space, and fewer of them offside
+  - free kicks, corners and penalties can be aimed from outside; the wall has two
+    to five men, hides the ball from the keeper for a moment, and keepers pick a
+    side at penalties
+  - finesse and low shots
+  - people take their own goal kicks, and turn before a throw-in
+  - restarts can be ordered from outside, and there is time to celebrate a goal
+Changed places in Google's files are marked "Touchline".
+
+engine/data/font.ttf is Alegreya Sans SC, SIL Open Font License 1.1, see
+licenses/Alegreya-OFL.txt.
+
+The players of the match (src/people, site/next) and the test scene (site/lab.html,
+src/next), made by tools/next
+
+Free assets it is built from:
+  - the player's head: ICT-FaceKit by the USC Institute for Creative Technologies,
+    MIT, see licenses/ICT-FaceKit-MIT.txt (https://github.com/ICT-VGL/ICT-FaceKit).
+    Its shape was fitted by us to the positions of points on pictures of FC 27
+    supplied by the user. No picture is copied into it, and skin, hair and eyes are
+    painted by our own programs.
+  - the player's body: the MakeHuman base mesh, targets and weights, CC0 1.0
+    (https://github.com/makehumancommunity/makehuman)
+  - how the players run, turn, walk, kick and jump (site/next/motion.bin, and the run and
+    the shot of the demo player): the CMU Graphics Lab Motion Capture Database,
+    mocap.cs.cmu.edu, free to use, created with funding from NSF EIA-0196217
+    (copy at https://github.com/una-dinosauria/cmu-mocap)
+    The sprints, the turns with the ball and the hardest kicks in motion.bin are taken
+    from the match engine's own animations (Google Research Football, see above).
+  - lettering in the kit and boards: Philosopher, Barlow Condensed and Saira Extra
+    Condensed, SIL Open Font License 1.1, through Fontsource
+  - lettering in the menus: Mona Sans, SIL Open Font License 1.1, Copyright GitHub, through
+    Fontsource (@fontsource-variable/mona-sans). The layout of the menus follows pictures of
+    FC 25 and FC 27; no picture, font or file of EA's is in them
+  - lettering of the television graphics: Cabin, SIL Open Font License 1.1, Copyright Impallari
+    Type, through Fontsource (@fontsource/cabin)
+  - flags of the nations (site/next/flags.webp): flag-icons, MIT License, Copyright (c) 2013
+    Panayiotis Lipiridis (https://github.com/lipis/flag-icons), drawn small by tools/next/flags.mjs
+  - shapes of some sponsors' logos: Simple Icons, CC0 1.0 (https://simpleicons.org). The names
+    and marks themselves (UEFA, PlayStation, Mastercard, FedEx, Qatar Airways, adidas, Pepsi,
+    Hyundai, EA SPORTS FC and the clubs) belong to their owners and are here for private use only.
+    The Champions League star ball, its match ball, boards, scoreboard and cup are drawn by this
+    project's own code (src/tv.js, src/show.js) after what is seen on television
+  - the music at the line-up: George Frideric Handel, Zadok the Priest (1727, public domain),
+    played by this project's own code (src/audio.js)
+  - club badges (site/next/clubs.webp): https://github.com/luukhopman/football-logos,
+    which states no licence
+  - simpler versions of the models for people further away: made with meshoptimizer, MIT
+  - three.js, MIT
+
+Not free, and not ours: the names and badges of the clubs and of the Premier League,
+adidas, Nike, Puma and the other makers, UEFA and the Champions League, and of the
+sponsors on shirts and boards, are trade marks of
+their owners, and so is the look of the kit and the ball. They are here for private
+use only. Take them out before publishing this in any form.
+
+Nothing was extracted from EA's game files.
