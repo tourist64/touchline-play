@@ -77,6 +77,12 @@ Free assets it is built from:
   - club badges (site/next/clubs.webp): https://github.com/luukhopman/football-logos,
     which states no licence
   - simpler versions of the models for people further away: made with meshoptimizer, MIT
+  - the commentators' voices (site/sound.wasm): made with Chatterbox, Resemble AI, MIT,
+    https://github.com/resemble-ai/chatterbox, which puts an inaudible watermark into all it says.
+    They are modelled on speakers p226 (lead) and p281 (analyst) of the CSTR VCTK Corpus, Yamagishi, Veaux
+    and MacDonald, University of Edinburgh, CC BY 4.0, https://doi.org/10.7488/ds/2645, changed by
+    this project (pitch, pace, and held notes). No real commentator's voice was copied.
+  - checked and cut with faster-whisper and stable-ts, MIT
   - three.js, MIT
 
 Not free, and not ours: the names and badges of the clubs and of the Premier League,
