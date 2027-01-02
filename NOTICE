@@ -84,6 +84,10 @@ Free assets it is built from:
     this project (pitch, pace, and held notes). No real commentator's voice was copied.
   - checked and cut with faster-whisper and stable-ts, MIT
   - three.js, MIT
+  - the descriptions of playing styles in awesome-efootball, Rahatul Ghazi, MIT,
+    https://github.com/rahaaatul/awesome-efootball, were read for how a side builds up. Nothing of Konami's was copied.
+  - the names of the link-up plays, the posts they pair and which way of playing answers which (src/linkups.js) are facts read from
+    https://github.com/amine250/efootball-managers, a fan-made list without a licence. None of its code, photos or data files are here.
 
 Not free, and not ours: the names and badges of the clubs and of the Premier League,
 adidas, Nike, Puma and the other makers, UEFA and the Champions League, and of the
